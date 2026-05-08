@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ebrar 🤍</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:sans-serif;
+}
+
+body{
+background:#050505;
+color:white;
+overflow:hidden;
+touch-action:manipulation;
+}
+
+section{
+display:none;
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background-size:cover;
+background-position:center;
+}
+
+section.active{display:flex;}
+
+.card{
+background:rgba(0,0,0,0.65);
+padding:20px;
+border-radius:20px;
+max-width:650px;
+width:100%;
+backdrop-filter:blur(8px);
+}
+
+button{
+margin:8px;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#111;
+color:white;
+}
+
+img{
+width:100%;
+border-radius:15px;
+margin-top:10px;
+}
+
+textarea{
+width:100%;
+height:100px;
+margin-top:10px;
+border-radius:10px;
+padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1 -->
+<section class="active" style="background-image:url('bg1.jpg')">
+<div class="card">
+<h1>Giriş 🤍</h1>
+<p>Tap to continue</p>
+</div>
+</section>
+
+<!-- 2 -->
+<section style="background-image:url('fener.jpg')">
+<div class="card">
+<h1>Gözlerin</h1>
+
+<img src="eyes.jpg">
+
+<audio controls style="width:100%;margin-top:10px;">
+<source src="eyesdontlie.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+</section>
+
+<!-- 3 -->
+<section style="background-image:url('lemon.jpg')">
+<div class="card">
+<h1>Nasıl hissediyorsun?</h1>
+
+<button onclick="send('mood','Mutlu')">Mutlu 🥰</button>
+<button onclick="send('mood','Normal')">Normal 🙂</button>
+<button onclick="send('mood','Kötü')">Kötü ☹️</button>
+
+<p id="res"></p>
+</div>
+</section>
+
+<!-- 4 -->
+<section>
+<div class="card">
+<h1>Mesaj yaz</h1>
+
+<textarea id="msg"></textarea>
+<br>
+<button onclick="sendMessage()">Gönder</button>
+</div>
+</section>
+
+<!-- 5 -->
+<section style="background-image:url('love.gif')">
+<div class="card">
+<h1>Seni seviyorum 🤍</h1>
+
+<button onclick="send('final','yes')">Devam</button>
+
+</div>
+</section>
+
+<script>
+
+const scriptURL = "https://script.google.com/macros/s/AKfycbzILsJx8pjgxUkqRmfPwMcFs1G9ddRe0Q0UNmp2qUh3MMsfSL-hnpcBmqJ-PnFpYM9U/exec";
+
+// 🔥 AUTO VISITOR LOG (IP + COUNTRY + DEVICE)
+fetch("https://ipapi.co/json/")
+.then(res=>res.json())
+.then(data=>{
+
+fetch(scriptURL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+type:"visit",
+value:data.ip,
+extra:`${data.country_name} | ${navigator.userAgent}`
+})
+});
+
+});
+
+// 🔥 SLIDES (tap anywhere)
+let i = 0;
+const s = document.querySelectorAll("section");
+
+document.body.addEventListener("click", ()=>{
+if(i < s.length - 1){
+s[i].classList.remove("active");
+i++;
+s[i].classList.add("active");
+}
+});
+
+// 🔥 BUTTON SEND
+function send(type,value){
+fetch(scriptURL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({type,value})
+});
+
+document.getElementById("res").innerText="Gönderildi 🤍";
+}
+
+// 🔥 MESSAGE
+function sendMessage(){
+let message=document.getElementById("msg").value;
+
+fetch(scriptURL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+type:"message",
+value:message
+})
+});
+
+alert("Gönderildi 🤍");
+}
+
+</script>
+
+</body>
+</html>
